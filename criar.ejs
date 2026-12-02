@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Agendamento</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="pagina-interna">
+    <div class="topo">
+        <h1>Criar Agendamento</h1>
+        <div class="usuario-info">
+            <a href="/logout" class="btn-sair">Sair</a>
+        </div>
+    </div>
+    <div class="container" style="max-width: 500px; background: #fff; padding: 20px; border-radius: 8px;">
+        <p><a href="/agendamentos">← Voltar</a></p>
+        <form action="/agendamentos/criar" method="POST">
+            <label>Veículo:</label>
+            <select name="veiculo_id" required style="width:100%; padding:8px; margin-top:5px; border:1px solid #ccc; border-radius:4px;">
+                <option value="">Selecione o veículo...</option>
+                <% veiculos.forEach(v => { %>
+                    <option value="<%= v.id %>"><%= v.modelo %> - Placa: <%= v.placa %></option>
+                <% }) %>
+            </select>
+            
+            <label>Data e Hora:</label>
+            <input type="datetime-local" name="data_agendamento" required>
+            
+            <label>Descrição do Serviço:</label>
+            <textarea name="descricao_servico" rows="3" style="width:100%; padding:8px; margin-top:5px; border:1px solid #ccc; border-radius:4px;"></textarea>
+            
+            <button type="submit">Salvar Agendamento</button>
+        </form>
+    </div>
+</body>
+</html>

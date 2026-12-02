@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Principal - AutoTech Oficina</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topo">
+        <h1>🔧 Oficina <span class="destaque">do sergio</span></h1>
+        <div class="usuario-info">
+            <span class="usuario-badge">👤 <%= usuario.nome %></span>
+            <a href="/logout" class="btn-sair">Terminar Sessão</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- CABEÇALHO DA PÁGINA -->
+        <div class="page-header">
+            <div>
+                <h2>Visão Geral do Sistema</h2>
+                <p style="color: var(--text-muted); font-size: 15px;">Bem-vindo ao seu painel de controlo centralizado.</p>
+            </div>
+            <div class="data-badge">
+                📅 <span>Gestão Ativa</span>
+            </div>
+        </div>
+
+        <!-- PAINEL DE ESTATÍSTICAS / KPIS (Para preencher o espaço visual) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e0f2fe; color: #0284c7;">👥</div>
+                <div>
+                    <h4>Módulo LGPD</h4>
+                    <p class="stat-value">Ativo</p>
+                    <span class="stat-desc">Proteção AES-256 em CPFs</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fef3c7; color: #d97706;">🚗</div>
+                <div>
+                    <h4>Frota & Veículos</h4>
+                    <p class="stat-value">Integrado</p>
+                    <span class="stat-desc">Gestão com marca e placa</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">⚡</div>
+                <div>
+                    <h4>Estado do Sistema</h4>
+                    <p class="stat-value" style="color: #16a34a;">Online</p>
+                    <span class="stat-desc">Base de dados sincronizada</span>
+                </div>
+            </div>
+        </div>
+        <h3 style="margin-top: 35px; margin-bottom: 15px; font-size: 18px; color: var(--text-dark);">Acesso Rápido aos Módulos</h3>
+        <div class="menu-cards">
+            <a href="/clientes" class="card">
+                <div>
+                    <div class="card-icon">👥</div>
+                    <h3>Clientes & LGPD</h3>
+                    <p>Registo completo de clientes com encriptação avançada e dados protegidos em conformidade.</p>
+                </div>
+                <span class="card-link">Gerir Clientes →</span>
+            </a>
+
+            <a href="/veiculos" class="card">
+                <div>
+                    <div class="card-icon">🚗</div>
+                    <h3>Frota & Veículos</h3>
+                    <p>Controlo total de modelos, placas únicas, anos de fabrico e ligação direta aos donos.</p>
+                </div>
+                <span class="card-link">Gerir Veículos →</span>
+            </a>
+
+            <a href="/agendamentos" class="card">
+                <div>
+                    <div class="card-icon">📅</div>
+                    <h3>Agendamentos</h3>
+                    <p>Organize datas, horários de revisões mecânicas e o fluxo de atendimento da oficina.</p>
+                </div>
+                <span class="card-link">Ver Agenda →</span>
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer-sistema">
+        <p>Oficina do sergio  &copy; 2026 — Sistema Seguro de Gestão Automotiva</p>
+    </footer>
+</body>
+</html>
