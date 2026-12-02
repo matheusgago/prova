@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="pagina-interna">
+    <div class="topo">
+        <h1>Editar Cliente</h1>
+        <div class="usuario-info">
+            <a href="/logout" class="btn-sair">Sair</a>
+        </div>
+    </div>
+    <div class="container" style="max-width: 500px; background: #fff; padding: 20px; border-radius: 8px;">
+        <p><a href="/clientes">← Voltar</a></p>
+        <form action="/clientes/editar/<%= cliente.id %>" method="POST">
+            <label>Nome:</label>
+            <input type="text" name="nome" value="<%= cliente.nome %>" required>
+            
+            <label>CPF:</label>
+            <input type="text" name="cpf" value="<%= cliente.cpf_criptografado %>" required>
+            
+            <label>Telefone:</label>
+            <input type="text" name="telefone" value="<%= cliente.telefone %>">
+            
+            <button type="submit">Atualizar Cliente</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "prova_pratica",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express-session": "^1.19.0",
+    "moon": "^1.0.0-beta.7",
+    "mysql2": "^3.24.6",
+    "node": "^27.0.0-alpha.0.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

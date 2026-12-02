@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Clientes - AutoTech Oficina</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- FontAwesome para os ícones do WhatsApp -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="topo">
+        <h1>🔧 AutoTech <span class="destaque">Oficina</span></h1>
+        <div class="usuario-info">
+            <span class="usuario-badge">👤 <%= usuario.email || 'Administrador' %></span>
+            <a href="/logout" class="btn-sair">Terminar Sessão</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h2>Gestão de Clientes</h2>
+                <p style="color: var(--text-muted); font-size: 15px;">Lista de clientes registados e proteção de dados LGPD.</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <a href="/" class="btn-primary">← Voltar ao Início</a>
+                <a href="/clientes/criar" class="btn-primary">+ Novo Cliente</a>
+            </div>
+        </div>
+
+        <!-- Barra de Pesquisa -->
+        <div style="background: var(--bg-card); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 25px;">
+            <form action="/clientes" method="GET" style="display: flex; gap: 12px; align-items: center; margin: 0;">
+                <input type="text" name="busca" value="<%= locals.busca || '' %>" placeholder="Pesquisar cliente por nome..." style="margin: 0; flex: 1;">
+                <button type="submit" class="btn-primary" style="width: auto; padding: 12px 24px; margin: 0;">Pesquisar</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome do Cliente</th>
+                    <th>CPF (LGPD Seguro)</th>
+                    <th>Contacto (WhatsApp)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (dados.length === 0) { %>
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            Nenhum cliente encontrado.
+                        </td>
+                    </tr>
+                <% } else { %>
+                    <% dados.forEach(c => { %>
+                        <tr>
+                            <td><strong>#<%= c.id %></strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="width: 36px; height: 36px; background: #eff6ff; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
+                                        <%= c.nome.charAt(0).toUpperCase() %>
+                                    </div>
+                                    <strong style="color: var(--text-dark);"><%= c.nome %></strong>
+                                </div>
+                            </td>
+                            <td>
+                                <!-- Cartãozinho de CPF -->
+                                <div class="cpf-card">
+                                    <span class="cpf-icon"><i class="fa-solid fa-id-card"></i></span>
+                                    <span class="cpf-text"><%= c.cpf_criptografado || 'Não informado' %></span>
+                                </div>
+                            </td>
+                            <td>
+                                <% if (c.telefone) { %>
+                                    <a href="https://wa.me/55<%= c.telefone.replace(/\D/g,'') %>" target="_blank" class="whatsapp-badge">
+                                        <i class="fa-brands fa-whatsapp"></i> <%= c.telefone %>
+                                    </a>
+                                <% } else { %>
+                                    <span style="color: var(--text-muted); font-size: 13px;">Sem telemóvel</span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 12px; font-weight: 600; font-size: 14px;">
+                                    <a href="/clientes/editar/<%= c.id %>" style="color: var(--primary);">Editar</a>
+                                    <span style="color: var(--border-color);">|</span>
+                                    <a href="/clientes/excluir/<%= c.id %>" onclick="return confirm('Tem a certeza que deseja excluir este cliente?');" style="color: var(--danger);">Excluir</a>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="footer-sistema">
+        <p>AutoTech Oficina &copy; 2026 — Sistema Seguro de Gestão Automotiva</p>
+    </footer>
+</body>
+</html>

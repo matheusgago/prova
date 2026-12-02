@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Veículo - Oficina</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topo">
+        <h1>🔧 Oficina do sergio</h1>
+        <div class="usuario-info">
+            <a href="/veiculos" class="btn-sair" style="background-color: #64748b;">← Voltar</a>
+        </div>
+    </div>
+    
+    <div class="container" style="max-width: 500px;">
+        <div class="login-card" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Cadastrar Novo Veículo</h2>
+            
+            <form action="/veiculos/criar" method="POST">
+                <div class="input-group">
+                    <label>Cliente Proprietário</label>
+                    <select name="cliente_id" required style="width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; margin-bottom: 18px;">
+                        <option value="">Selecione um cliente...</option>
+                        <% clientes.forEach(cli => { %>
+                            <option value="<%= cli.id %>"><%= cli.nome %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Modelo do Veículo</label>
+                    <input type="text" name="modelo" required placeholder="Ex: Fiat Uno / VW Gol">
+                </div>
+                
+                <div class="input-group">
+                    <label>Placa</label>
+                    <input type="text" name="placa" required placeholder="ABC-1234">
+                </div>
+                
+                <div class="input-group">
+                    <label>Ano</label>
+                    <input type="number" name="ano" placeholder="2020">
+                </div>
+                
+                <button type="submit" class="btn-login">Salvar Veículo</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

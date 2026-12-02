@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Oficina do sergio</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="brand-icon">🔧</div>
+                <h2>Oficina do sergio</h2>
+                <p>Introduza as suas credenciais para continuar</p>
+            </div>
+
+            <% if (locals.erro && erro) { %>
+                <div class="erro"><%= erro %></div>
+            <% } %>
+
+            <form action="/login" method="POST" autocomplete="off">
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="O seu e-mail de acesso">
+                </div>
+
+                <div class="input-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn-login">Entrar no Sistema</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

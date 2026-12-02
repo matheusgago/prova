@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Cliente - Oficina</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topo">
+        <h1>🔧 AutoTech Oficina</h1>
+        <div class="usuario-info">
+            <a href="/clientes" class="btn-sair" style="background-color: #64748b;">← Voltar</a>
+        </div>
+    </div>
+    
+    <div class="container" style="max-width: 500px;">
+        <div class="login-card" style="margin-top: 20px;">
+            <h2 style="margin-bottom: 20px;">Cadastrar Novo Cliente</h2>
+            
+            <form action="/clientes/criar" method="POST">
+                <div class="input-group">
+                    <label>Nome Completo</label>
+                    <input type="text" name="nome" required placeholder="Ex: João da Silva">
+                </div>
+                
+                <div class="input-group">
+                    <label>CPF (Será encriptado - LGPD)</label>
+                    <input type="text" name="cpf" required placeholder="000.000.000-00">
+                </div>
+                
+                <div class="input-group">
+                    <label>Telefone / Telemóvel</label>
+                    <input type="text" name="telefone" placeholder="(11) 98888-1111">
+                </div>
+                
+                <button type="submit" class="btn-login">Salvar Cliente</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

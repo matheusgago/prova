@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Veículos - AutoTech Oficina</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="topo">
+        <h1>🔧 AutoTech <span class="destaque">Oficina</span></h1>
+        <div class="usuario-info">
+            <span class="usuario-badge"> ☃️<%= usuario.email || 'Administrador' %></span>
+            <a href="/logout" class="btn-sair">Terminar Sessão</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h2>Gestão da Frota de Veículos</h2>
+                <p style="color: var(--text-muted); font-size: 15px;">Lista de veículos registados e associados aos clientes.</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <a href="/" class="btn-primary">← Voltar ao Início</a>
+                <a href="/veiculos/criar" class="btn-primary">+ Novo Veículo</a>
+            </div>
+        </div>
+
+        <div style="background: var(--bg-card); padding: 20px; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); margin-bottom: 25px;">
+            <form action="/veiculos" method="GET" style="display: flex; gap: 12px; align-items: center; margin: 0;">
+                <input type="text" name="busca" value="<%= locals.busca || '' %>" placeholder="Pesquisar por modelo, placa ou cliente..." style="margin: 0; flex: 1;">
+                <button type="submit" class="btn-primary" style="width: auto; padding: 12px 24px; margin: 0;">Pesquisar</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente Proprietário</th>
+                    <th>Modelo</th>
+                    <th>Placa do Veículo</th>
+                    <th>Ano</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (dados.length === 0) { %>
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            Nenhum veículo encontrado.
+                        </td>
+                    </tr>
+                <% } else { %>
+                    <% dados.forEach(v => { %>
+                        <tr>
+                            <td><strong>#<%= v.id %></strong></td>
+                            <td>👤 <%= v.nome_cliente %></td>
+                            <td>🚗 <strong><%= v.modelo %></strong></td>
+                            <td>
+                                <div class="car-plate">
+                                    <span class="plate-brazil">BRASIL</span>
+                                    <span class="plate-text"><%= v.placa %></span>
+                                </div>
+                            </td>
+                            <td><%= v.ano || 'N/D' %></td>
+                            <td>
+                                <div style="display: flex; gap: 12px; font-weight: 600; font-size: 14px;">
+                                    <a href="/veiculos/excluir/<%= v.id %>" onclick="return confirm('Tem a certeza que deseja excluir este veículo?');" style="color: var(--danger);">Excluir</a>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="footer-sistema">
+        <p>AutoTech Oficina &copy; 2026 — Sistema Seguro de Gestão Automotiva</p>
+    </footer>
+</body>
+</html>
